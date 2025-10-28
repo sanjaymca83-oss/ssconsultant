@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanjay Software Consultant Pvt Ltd — Home</title>
+  <style>
+    /* Embedded CSS for Home */
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,sans-serif;background:#f8f9fb;color:#111;line-height:1.5}
+    header{background:#fff;border-bottom:1px solid #eee;padding:15px 30px;display:flex;justify-content:space-between;align-items:center}
+    header .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+    header .logo img{width:60px;height:60px;border-radius:8px}
+    nav a{margin-left:18px;text-decoration:none;color:#555;font-weight:500}
+    nav a.btn-primary{background:#0b5ed7;color:#fff;padding:8px 14px;border-radius:6px}
+    nav a.btn-outline{border:1px solid #0b5ed7;color:#0b5ed7;padding:8px 14px;border-radius:6px;text-decoration:none}
+
+    .hero{padding:50px 30px;background:linear-gradient(180deg,rgba(11,94,215,0.06),transparent);display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+    .hero .copy{flex:1;min-width:280px}
+.page{padding:10px 30px}
+    h1{margin-bottom:16px;color:#0b5ed7}
+    p{margin-bottom:12px;color:#555}
+    
+    .hero p{color:#555;margin-bottom:16px}
+    .hero .cta a{margin-right:10px;text-decoration:none}
+    .hero img{flex:1;min-width:280px;border-radius:8px;box-shadow:0 10px 30px rgba(11,94,215,0.1)}
+
+    .features{display:flex;flex-wrap:wrap;gap:20px;padding:40px 30px}
+    .feature{flex:1;min-width:220px;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.05)}
+    .feature h3{margin-bottom:10px;color:#0b5ed7}
+
+    .portfolio{padding:40px 30px}
+    .portfolio h2{margin-bottom:20px}
+    .portfolio .grid{display:flex;flex-wrap:wrap;gap:20px}
+    .portfolio .card{flex:1 1 220px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,0.05)}
+    .portfolio .card img{width:100%}
+    .portfolio .card .card-body{padding:12px}
+    .portfolio .card h4{margin-bottom:6px}
+    .portfolio .card p{color:#555;font-size:14px}
+
+    footer{background:#fff;border-top:1px solid #eee;padding:20px 30px;text-align:center;color:#555;font-size:14px}
+
+    @media(max-width:800px){.hero{flex-direction:column}.features{flex-direction:column}.portfolio .grid{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <a href="index.html" class="logo">
+      <img src="C:\Users\Maruti\Desktop\sanjay software consultant pvt ltd\logosanjay.png" alt="Logo">
+      <span><h1>Sanjay Software Consultant Pvt Ltd</h1></span>
+    </a>
+    <nav>
+      <a href="index.html"class="btn-primary">Home</a>
+      <a href="about.html"class="btn-primary">About</a>
+      <a href="services.html"class="btn-primary">Services</a>
+      <a href="contact.html" class="btn-primary">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="copy">
+      <h2>Building Smart Software Solutions for Businesses</h2>
+      <p>We create web portals, enterprise apps, and e-learning platforms with quality and precision.Software publishing and supply: Offering ready-made software solutions for various industries.
+
+Consultancy services: Providing expert advice on software implementation, system integration, and IT strategy.
+
+Custom software development: Tailoring software solutions to meet specific client needs.</p>
+      <div class="cta">
+        <a href="services.html" class="btn-outline">Our Services</a>
+        <a href="contact.html" class="btn-primary">Get a Quote</a>
+      </div>
+    </div>
+    <img src="C:\Users\Maruti\Desktop\sanjay software consultant pvt ltd\teamwork.jpg"width="300" height ="200"  alt="Project 2" alt="Team working">
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="feature">
+      <h3>Web Development</h3>
+      <p>Responsive websites and modern web apps built with latest technologies.</p>
+    </div>
+    <div class="feature">
+      <h3>E-Learning Platforms</h3>
+      <p>Interactive LMS portals and online courses for schools and coaching institutes.</p>
+    </div>
+    <div class="feature">
+      <h3>Maintenance & Support</h3>
+      <p>Reliable maintenance services for your web portals and software solutions.</p>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section class="portfolio">
+    <h2>Our Work</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="C:\Users\Maruti\Desktop\sanjay software consultant pvt ltd\vidyashilp.jpg"width="300" height ="200" alt="project 1">
+        <div class="card-body">
+          <h4>School Management Portal</h4>
+          <p>Attendance, grading, and parent communications in one system.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="C:\Users\Maruti\Desktop\sanjay software consultant pvt ltd\payroll.jpg" width="300" height ="200"  alt="Project 2">
+        <div class="card-body">
+          <h4>Payroll Viewer</h4>
+          <p>Excel-based import with secure viewing and printing of salary slips.</p>
+        </div>
+      </div>
+      <div class="card">
+        <img src="C:\Users\Maruti\Desktop\sanjay software consultant pvt ltd\elearning.jpg" width="300" height ="200"  alt="Project 2"alt="Project 3">
+        <div class="card-body">
+          <h4>E-Learning Platform</h4>
+          <p>Interactive lessons, quizzes, and progress tracking for students.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © <span id="year"></span> <b>Sanjay Software Consultant Pvt Ltd | Email: sanjay.mca83@gmail.com | Phone: +91 8210507898
+  </footer>
+
+  <!-- Embedded JS -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

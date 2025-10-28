@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Sanjay Software Consultant Pvt Ltd</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f8f9fb; color: #111; line-height: 1.4; overflow: hidden; } /* no scroll */
+    
+    header { 
+      background: #fff; border-bottom: 1px solid #eee; 
+      padding: 10px 25px; display: flex; justify-content: space-between; align-items: center; 
+    }
+    header .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    header .logo img { width: 60px; height: 60px; border-radius: 8px; }
+    header h1 { font-size: 40px;color:#0b5ed7 }
+    nav a { margin-left: 15px; text-decoration: none; color: #555; font-weight: 500; }
+    nav a.btn-primary { background: #0b5ed7; color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 14px; }
+
+    .page {
+      padding: 10px 40px;
+      display: flex; flex-direction: column; justify-content: center;
+      height: calc(100vh - 130px); /* fits screen */
+    }
+    h2 { color: #0b5ed7; margin-bottom: 8px; }
+    p { margin-bottom: 10px; color: #555; }
+
+    .contact-container { 
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 20px; 
+    }
+
+    form {
+      flex: 1 1 45%;
+      max-width: 420px;
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    label { display: block; margin-bottom: 8px; color: #555; font-size: 14px; }
+    input, textarea {
+      width: 100%; padding: 6px; margin-top: 4px; margin-bottom: 8px;
+      border: 1px solid #ccc; border-radius: 5px; font-size: 14px;
+    }
+    textarea { resize: none; }
+    button { padding: 6px 12px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; }
+    button.send { background: #0b5ed7; color: #fff; margin-right: 8px; }
+    button.reset { background: #fff; color: #0b5ed7; border: 1px solid #0b5ed7; }
+    #contactResult { margin-top: 6px; color: #555; font-size: 13px; }
+
+    .address-box {
+      flex: 1 1 40%;
+      max-width: 350px;
+      background: #fff;
+      padding: 18px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      margin-left: 40px; /* shifted more right */
+    }
+    .address-box h3 { color: #0b5ed7; margin-bottom: 10px; font-size: 16px; }
+    .address-box p { margin-bottom: 6px; font-size: 14px; }
+
+    footer {
+      background: #fff; border-top: 1px solid #eee;
+      padding: 10px 30px; text-align: center;
+      color: #555; font-size: 13px;
+    }
+ /* chatbox */
+    .chat{height:420px;display:flex;flex-direction:column}
+    .messages{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+    .msg{max-width:80%;padding:8px;border-radius:8px}
+    .user{align-self:flex-end;background:#dbeafe}
+    .bot{align-self:flex-start;background:#eef2ff}
+    .chat-input{display:flex;gap:8px;margin-top:8px}
+    .small{font-size:0.9rem;color:#555}
+  </style>
+<script>
+    document.addEventListener("DOMContentLoaded", ()=>{
+      // simple chatbox (client-side simulated bot)
+      const messages = document.getElementById("messages");
+      const input = document.getElementById("chatInput");
+      const sendBtn = document.getElementById("sendBtn");
+
+      function append(sender, text){
+        const d = document.createElement("div");
+        d.className = "msg " + (sender==="user"?"user":"bot");
+        d.textContent = text;
+        messages.appendChild(d);
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      sendBtn.addEventListener("click", ()=> {
+        const text = input.value.trim();
+        if(!text) return;
+        append("user", text);
+        input.value = "";
+        // fake bot reply with simple rules
+        setTimeout(()=>{
+          let reply = "Thank you for your message. Our CEO Sanjay kumar will available during office hours i.e. Mon-Sat 9:00 AM - 6:00 PM.";
+          if(/fee|payment|amount/i.test(text)) reply = "For fee details and payments, please visit the Payment page or call +91-8210507898.";
+          else if(/admission|admit|join/i.test(text)) reply = "Admissions are open. Please fill the admission form or visit the academy for guidance.";
+          else if(/hello|hi|hey/i.test(text)) reply = "Hello! How can we help you today?";
+	  else if(/sugu|pihu/i.test(text)) reply = "papa  love's you ";
+	  else if(/priyanka/i.test(text)) reply = "boliye ? ";
+          else if(/Do you love me?/i.test(text)) reply = "I love you ? ";
+          else if(/Do you know a joke?/i.test(text)) reply = "You’re funny ";
+          else if(/are you human?/i.test(text)) reply = "no ";
+          append("bot", reply);
+        }, 700);
+      });
+
+      // send on enter
+      input.addEventListener("keydown", (e)=>{
+        if(e.key === "Enter") { e.preventDefault(); sendBtn.click(); }
+      });
+    });
+  </script>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <img src="C:\Users\Maruti\Desktop\sanjay software consultant pvt ltd\logosanjay.png" alt="Logo">
+      <span><h1>Sanjay Software Consultant Pvt Ltd</h1></span>
+    </a>
+    <nav>
+      <a href="index.html" class="btn-primary">Home</a>
+      <a href="about.html" class="btn-primary">About</a>
+      <a href="services.html" class="btn-primary">Services</a>
+      <a href="contact.html" class="btn-primary">Contact</a>
+    </nav>
+  </header>
+
+  <section class="page">
+    <h2>Contact Us</h2>
+    <p>Send us a message and we will reply within 24 hours.</p>
+
+    <div class="contact-container">
+      <!-- Contact Form -->
+      <form action="https://formspree.io/f/mjkpgkpj" method="POST">
+        <label>Full Name<input type="text" name="name" required></label>
+        <label>Email<input type="email" name="email" required></label>
+        <label>Phone<input type="tel" name="phone"></label>
+        <label>Message<textarea name="message" rows="4" required></textarea></label>
+        <button type="submit" class="send">Send</button>
+        <button type="reset" class="reset">Reset</button>
+        <p id="contactResult"></p>
+      </form>
+      </aside>
+      <!-- Address Box -->
+      <div class="address-box">
+        <h3>Our Office</h3>
+        <p><strong>Sanjay Software Consultant Pvt Ltd</strong></p>
+        <p>Vasundhara Colony, Chira Chas<br>Bokaro Steel City, Jharkhand – 827013</p>
+        <p><strong>Mobile:</strong> +91 8210507898</p>
+        <p><strong>Email:</strong> sanjay.mca83@gmail.com</p>
+        <p><strong>Working Hours:</strong><br>Mon – Sat: 9:00 AM – 6:00 PM<br>Sunday: Closed</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> <b>Sanjay Software Consultant Pvt Ltd</b> | Email: sanjay.mca83@gmail.com | Phone: +91 8210507898
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var data = new FormData(this);
+      var name = data.get('name') || '—';
+      var email = data.get('email') || '—';
+      var phone = data.get('phone') || '—';
+      var message = data.get('message') || '—';
+      var subject = encodeURIComponent('Website enquiry from ' + name);
+      var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nPhone: ' + phone + '\n\nMessage:\n' + message);
+      window.location.href = 'mailto:sanjay.mca83@gmail.com?subject=' + subject + '&body=' + body;
+      document.getElementById('contactResult').textContent = 'Your default mail client should open. If not, please email us directly.';
+    });
+  </script>
+</body>
+</html>
